@@ -13,10 +13,14 @@ pnpm add -D @marp-team/marp-cli
 
 | Command | Output | Use case |
 |---|---|---|
-| `pnpm build` | `slides.html` | Preview / share as HTML |
-| `pnpm watch` | `slides.html` | Live reload while editing |
-| `pnpm pdf` | `slides.pdf` | Submission / printing |
-| `pnpm pptx` | `slides.pptx` | Backup export |
+| `pnpm dev` | localhost:8080 | **開発時のプレビュー（推奨）** |
+| `pnpm build` | `slides.html` | HTMLとして書き出し |
+| `pnpm watch` | `slides.html` | ファイル監視してHTML自動更新 |
+| `pnpm pdf` | `slides.pdf` | 提出・印刷用PDF |
+| `pnpm pptx` | `slides.pptx` | バックアップ用PPTX |
+
+> VS Code の Marp プレビューではカスタムエンジン（markdown-it-ruby）が効かないため、
+> `pnpm dev` で起動したサーバーをブラウザで確認することを推奨。
 
 ## VS Code
 

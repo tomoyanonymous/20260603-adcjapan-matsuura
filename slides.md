@@ -22,22 +22,22 @@ Tomoya Matsuura　[me@matsuuratomoya.com](mailto:me@matsuuratomoya.com)
 
 ## About Me
 
-<div class="columns" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:0.5em">
+<div class="columns">
 
 <div>
 
-- Tomoya Matsuura
+- {Tomoya|松浦} {Matsuura|知也}
 - 2019–2022: Kyushu University Graduate School of Design, Master's & Doctoral program
 - 2022–2025: Tokyo University of the Arts, Art Media Center (AMC), Project Assistant Professor
 - 2026–: Independent
-- Research area: **Civil Engineering of Music**
+- Research area: **{Civil Engineering of Music|音楽土木工学}**
 
 </div>
 
 <div>
 
 <!-- Place your photo here -->
-![Photo](./assets/photo.jpg)
+![Photo](./assets/profile.jpg)
 
 </div>
 </div>
@@ -55,16 +55,20 @@ Tomoya Matsuura　[me@matsuuratomoya.com](mailto:me@matsuuratomoya.com)
 ## What is mimium?
 
 - A functional programming language for signal processing, implementing minimum music-oriented features on top of a general-purpose language
-- Developed in Rust, with Rust-like syntax
-- Execution via JIT compilation through WebAssembly
-- Runs in the browser ([https://mimium-org.github.io/mimium-web-editor/](https://mimium-org.github.io/mimium-web-editor/))
-- High modularity: MIDI and GUI integration via plugin system
+- Developed in Rust
+- Rust-like syntax
+- Multiple Backends
+    - Native Execution via JIT compilation through WASM
+    - VST/CLAP plugin
+    - Runs in the browser ([https://mimium-org.github.io/mimium-web-editor/](https://mimium-org.github.io/mimium-web-editor/))
+    - Transpilation to Rust
+
 
 ---
 
 ## mimium in VS Code
 
-![screenshot VS Code extension](./assets/vscode-extension.png)
+![screenshot VS Code extension](./assets/vscode.png)
 
 <div class="caption">Search "mimium" in the VS Code Marketplace. The extension automatically downloads the runtime.</div>
 
@@ -74,8 +78,7 @@ Tomoya Matsuura　[me@matsuuratomoya.com](mailto:me@matsuuratomoya.com)
 
 <div class="label">Design Philosophy</div>
 
-# Music programming languages
-# should be simpler
+# Music programming languages <br> should be simpler?
 
 ---
 
@@ -117,9 +120,9 @@ McCartney, James. "Rethinking the computer music language: SuperCollider." *Comp
 | | SuperCollider | ChucK | Faust |
 |---|---|---|---|
 | **Strength** | Notation flexibility | Sample-accurate control | Strict formal semantics |
-| **Issue** | Dynamic typing | UGens not first-class | Notation too specialized |
-| | Huge codebase | Delay/reverb breaks on live-coding | Can't escape signal processing |
-| | Poor portability | | |
+| | Dynamic Typing | UGens not First-class | Notation too specialized |
+| **Issue** | Huge Codebase | Delay/reverb breaks on live-coding | Can't escape from signal processing world|
+| | Less Portable | | |
 
 ---
 
@@ -141,14 +144,62 @@ McCartney, James. "Rethinking the computer music language: SuperCollider." *Comp
 
 ## λmmm: Simply Typed, Call-by-Value Lambda Calculus
 
-<!-- Insert the type theory diagram image here -->
-![Lambda calculus rules](./assets/lambda-calculus.png)
+<!-- Some Presenter note here. -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;justify-content:space-between">
+
+$$
+\begin{align}
+\tau ::=
+        & \quad unit &\\
+      |&\quad R \quad &\\
+      |&\quad I_n \quad &n \in \mathbb{N} \\
+      |&\quad \tau → \tau &\\
+\end{align}
+$$
+<div class="caption">Types</div>
+
+$$
+\begin{align}
+v ::=
+      &\quad unit & \\
+      |&\quad R & R \in \mathbb{R} \\
+      |&\quad \lambda x.e \\
+\end{align}
+$$
+<div class="caption">Values</div>
+
+
+</div>
+<div style="display:flex;flex-direction:column;justify-content:center;border-left:2px solid rgba(13,96,104,0.2);padding-left:20px">
+
+$$
+\begin{align}
+e_p ::=
+      &\quad unit & \\
+      |&\quad R & R \in \mathbb{R} \\
+
+e ::=
+      &\quad e_p & \\
+      |&\quad x\quad &[var]\\
+      |&\quad \lambda x.e &[abs]\\
+      |&\quad let\; x\; =\; e\; in\; e &[let]\\
+      |&\quad e\; e &[app]\\
+      |&\quad delay(n,e_{time},e_{bound}) &[delay]\\
+      |&\quad feed\; x.e &[feed]
+\end{align}
+$$
+<div class="caption" style="margin-top:auto">Terms</div>
+
+</div>
+</div>
+
 
 ---
 
 ## 1-Pole Filter (Integrator) Example
 
-```
+```rust
 fn onepole(x, ratio){
     x*(1.0-ratio) + self*ratio
 }
@@ -162,15 +213,15 @@ fn onepole(x, ratio){
 
 ## Biquad Filter Example
 
-```
-fn _biquad_inner (x,a1,a2){
+```rust
+fn biquad_inner (x,a1,a2){
     let (ws, wss, _wsss) = self
     let w = x - a1*ws - a2*wss
     (w, ws, wss)
 }
 pub fn biquad(x,coeffs){
     let (a1,a2,b0,b1,b2) = coeffs;
-    let (w,ws,wss) = _biquad_inner(x,a1,a2);
+    let (w,ws,wss) = biquad_inner(x,a1,a2);
     b0*w + b1*ws + b2*wss
 }
 ```
@@ -179,19 +230,20 @@ pub fn biquad(x,coeffs){
 
 ## Feedback Delay Example
 
-```
+```rust
 fn fbdelay(input, time, fb, mix){
   input * mix + 1.0 - mix * delay(40001.0, input + self * fb, time)
 }
 ```
 
-- `delay` is a built-in function. Three arguments: buffer size, input signal, delay length
+- `delay` is a built-in function. Three arguments: maximum delay size, input signal, delay length
+- max delay size must be compile-time constant
 
 ---
 
 ## Sinewave Oscillator Example
 
-```
+```rust
 use math::*
 fn phasor_zero(freq){
     (self + freq/samplerate)%1.0
@@ -213,15 +265,18 @@ pub fn sinwave(freq,phase=0){
 
 <div class="label">Key Insight</div>
 
-# UGen = Function,
-# so higher-order functions
-# enable duplication
+# UGen = Function, <br >so higher-order functions <br > enable meta-operation to the processors
 
 ---
 
+<!-- _class: shrink -->
+
 ## Using Higher-Order Functions
 
-```
+<div class="code-cols">
+<div>
+
+```rust
 fn cascade(n,gen){
     let g = gen()
     if (n>0){
@@ -233,6 +288,12 @@ fn cascade(n,gen){
         |rate| g(rate)
     }
 }
+```
+
+</div>
+<div>
+
+```rust
 let myosc = cascade(20, | | osc)
 fn dsp(){
     let f = 200
@@ -240,6 +301,10 @@ fn dsp(){
     (r,r)
 }
 ```
+
+</div>
+</div>
+
 
 ---
 
@@ -251,12 +316,11 @@ fn dsp(){
 
 ---
 
-## Runtime Representation
 
 <!-- Insert VM diagram here -->
-![VM diagram](./assets/vm-diagram.png)
+![bg fit](./assets/lambdammm_vm_structure.svg)
 
-<div class="callout">
+<div class="callout callout-float" id="rt-callout">
 
 **Delay and `self` memory** is represented as a 1D array in global space and a pointer indicating the read/write position.
 
@@ -264,9 +328,10 @@ VM instructions move the pointer appropriately, interpreting the segment at the 
 
 </div>
 
+
+
 ---
 
-<!-- Add more slides here following the same patterns -->
 
 ---
 

@@ -2,4 +2,5 @@
   "markdown.marp.themes": [
     "./marp_themes/matsuura_theme.css"
   ],
+  "markdown.marp.html": "all"
 }
