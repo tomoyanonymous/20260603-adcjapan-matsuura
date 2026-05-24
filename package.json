@@ -4,8 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "marp --html --theme themes/matsuura.css --engine engine.js --output slide.html ."
+    "build": "marp --html --theme marp_themes/matsuura_theme.css --engine engine.js --output slides.html slides.md",
+    "watch": "marp --html --theme marp_themes/matsuura_theme.css --engine engine.js --watch --output slides.html slides.md",
+    "pdf": "marp --html --theme marp_themes/matsuura_theme.css --engine engine.js --pdf --output slides.pdf slides.md",
+    "pptx": "marp --html --theme marp_themes/matsuura_theme.css --engine engine.js --pptx --output slides.pptx slides.md"
   },
   "keywords": [],
   "author": "",
