@@ -7,8 +7,8 @@ paginate: false
 
 <!-- _class: title -->
 
-<!-- Hello, My name is Tomoya Matsuura. This is the last session of the ADC Japan 2026 and thank you for choosing my talk among the other wonderful talk.
-my presentation is about my programming language mimium, which is mainly for signal processing. My talk is gonna be a little bit theoritical rather than practical content for product development but I hope my talk may contribute to some fundamental knowledge in DSP development and audio production.-->
+<!-- Hello, My name is Tomoya Matsuura. This is the last session of the ADC Japan 2026 and thank you for choosing my talk among the other wonderful talks.
+My presentation is about my programming language mimium, which is mainly for signal processing. My talk is gonna be a little bit theoretical rather than practical content for product development, but I hope it may contribute to some fundamental knowledge in DSP development and audio production. -->
 
 ![bg width:700px opacity:.5](assets/mimium_logo_slant.svg)
 
@@ -30,7 +30,7 @@ Tomoya Matsuura　[me@matsuuratomoya.com](mailto:me@matsuuratomoya.com)
 
 ## About Me
 
-<!-- This is me, I am now independent researcher, until last year I was working in University and teaching programming and doing my research stuff, and now I am just unemployed person. I sometimes perform improvisation stuff with my self-made instrument as a musician, aslo keep doing my own research about programming language. I'm calling my research area as civil engineering of music, which is an imaginary research field that explores the infrastructural layer of music technology with recreate them with critical gaze of practitioner. -->
+<!-- This is me. I'm now an independent researcher — until last year I was working at a university, teaching programming and doing research, and now I'm basically unemployed. I sometimes perform improvisation with my self-made instruments as a musician, and I keep doing my own research on programming languages. I call my research area "Civil Engineering of Music" — an imaginary field that explores the infrastructural layer of music technology and tries to rebuild it with the critical eye of a practitioner. -->
 
 <div class="columns">
 
@@ -64,11 +64,9 @@ Tomoya Matsuura　[me@matsuuratomoya.com](mailto:me@matsuuratomoya.com)
 
 ## What is mimium?
 
-<!-- so, what is mimium? mimium is a functional programming language for signal processing, implementing minimum music-oriented features on top of a general-purpose language. It's developed with Rust language and the language itself has a rust-like syntax though actual semantics is more functional.
-It runs on multiple backends. Usually it runs with native runtime through VSCode extension or CLI. It also runs on Web browser. mimium has a webcomponent widget and web editor to make sound in realtime on browser utilizing webassembly.
-I recently added even more backends. One is Rust transpiler to convert entire mimium source code to Rust source code to use in production-level software like VST plugin, for instance,
-Also I am making audio plugin version of mimium editor
--->
+<!-- So, what is mimium? mimium is a functional programming language for signal processing, implementing the minimum set of music-oriented features on top of a general-purpose language. It's developed in Rust, and the language itself has a Rust-like syntax, though its actual semantics are more functional.
+It runs on multiple backends. Usually it runs as a native runtime through the VS Code extension or CLI. It also runs in the browser — mimium has a web component widget and a web editor for making sound in real time using WebAssembly.
+I recently added even more backends. One is a Rust transpiler that converts entire mimium source code to Rust, so you can use it in production-level software like a VST plugin. I'm also building an audio plugin version of the mimium editor. -->
 
 
 - A functional programming language for signal processing, implementing minimum music-oriented features on top of a general-purpose language
@@ -83,11 +81,9 @@ Also I am making audio plugin version of mimium editor
 
 ---
 
-<!-- so, what is mimium? mimium is a functional programming language for signal processing, implementing minimum music-oriented features on top of a general-purpose language. It's developed with Rust language and the language itself has a rust-like syntax though actual semantics is more functional.
-It runs on multiple backends. Usually it runs with native runtime through VSCode extension or CLI. It also runs on Web browser. mimium has a webcomponent widget and web editor to make sound in realtime on browser utilizing webassembly.
-I recently added even more backends. One is Rust transpiler to convert entire mimium source code to Rust source code to use in production-level software like VST plugin, for instance,
-Also I am making audio plugin version of mimium editor
--->
+<!-- So, what is mimium? mimium is a functional programming language for signal processing, implementing the minimum set of music-oriented features on top of a general-purpose language. It's developed in Rust, and the language itself has a Rust-like syntax, though its actual semantics are more functional.
+It runs on multiple backends. Usually it runs as a native runtime through the VS Code extension or CLI. It also runs in the browser — mimium has a web component widget and a web editor for making sound in real time using WebAssembly.
+I recently added even more backends. One is a Rust transpiler that converts entire mimium source code to Rust, so you can use it in production-level software like a VST plugin. I'm also building an audio plugin version of the mimium editor. -->
 
 ## mimium in VS Code
 
@@ -97,11 +93,9 @@ Also I am making audio plugin version of mimium editor
 
 ---
 
-<!-- so, what is mimium? mimium is a functional programming language for signal processing, implementing minimum music-oriented features on top of a general-purpose language. It's developed with Rust language and the language itself has a rust-like syntax though actual semantics is more functional.
-It runs on multiple backends. Usually it runs with native runtime through VSCode extension or CLI. It also runs on Web browser. mimium has a webcomponent widget and web editor to make sound in realtime on browser utilizing webassembly.
-I recently added even more backends. One is Rust transpiler to convert entire mimium source code to Rust source code to use in production-level software like VST plugin, for instance,
-Also I am making audio plugin version of mimium editor
--->
+<!-- So, what is mimium? mimium is a functional programming language for signal processing, implementing the minimum set of music-oriented features on top of a general-purpose language. It's developed in Rust, and the language itself has a Rust-like syntax, though its actual semantics are more functional.
+It runs on multiple backends. Usually it runs as a native runtime through the VS Code extension or CLI. It also runs in the browser — mimium has a web component widget and a web editor for making sound in real time using WebAssembly.
+I recently added even more backends. One is a Rust transpiler that converts entire mimium source code to Rust, so you can use it in production-level software like a VST plugin. I'm also building an audio plugin version of the mimium editor. -->
 
 ## mimium on Web browser
 
@@ -111,11 +105,9 @@ Also I am making audio plugin version of mimium editor
 
 ---
 
-<!-- so, what is mimium? mimium is a functional programming language for signal processing, implementing minimum music-oriented features on top of a general-purpose language. It's developed with Rust language and the language itself has a rust-like syntax though actual semantics is more functional.
-It runs on multiple backends. Usually it runs with native runtime through VSCode extension or CLI. It also runs on Web browser. mimium has a webcomponent widget and web editor to make sound in realtime on browser utilizing webassembly.
-I recently added even more backends. One is Rust transpiler to convert entire mimium source code to Rust source code to use in production-level software like VST plugin, for instance,
-Also I am making audio plugin version of mimium editor
--->
+<!-- So, what is mimium? mimium is a functional programming language for signal processing, implementing the minimum set of music-oriented features on top of a general-purpose language. It's developed in Rust, and the language itself has a Rust-like syntax, though its actual semantics are more functional.
+It runs on multiple backends. Usually it runs as a native runtime through the VS Code extension or CLI. It also runs in the browser — mimium has a web component widget and a web editor for making sound in real time using WebAssembly.
+I recently added even more backends. One is a Rust transpiler that converts entire mimium source code to Rust, so you can use it in production-level software like a VST plugin. I'm also building an audio plugin version of the mimium editor. -->
 
 ## mimium on VST/CLAP plugin(WIP)
 
@@ -125,7 +117,7 @@ Also I am making audio plugin version of mimium editor
 
 <!-- _class: divider -->
 
-<!-- So, when I started designing mimium language, what I was thinking is like, Sound Programming languages are too much complicated. For instance, when we start learning some audio languages, Max, or Supercollider or ChucK, we need to know hundreds of builtin primitive functions and bunch of unit generators. Most of them are not built on their language but implemented in C or C++ and its internal structure is black box. Why are they so complicated? -->
+<!-- So, when I started designing mimium, what I was thinking was: sound programming languages are just too complicated. When you start learning Max, SuperCollider, or ChucK, you need to know hundreds of built-in primitive functions and a whole bunch of unit generators. Most of them aren't built on top of the language itself — they're implemented in C or C++, and the internal structure is a black box. Why are they so complicated? -->
 
 <div class="label">Design Concept</div>
 
@@ -133,7 +125,7 @@ Also I am making audio plugin version of mimium editor
 
 ---
 
-<!-- 言い方を変えてみると、なぜ音楽用のプログラミング言語は、もっと普通のプログラミング言語のようでなく、パッチワーク的に作られているのでしょうか？これは多少なり矛盾した疑問でもあります。私たちはドメイン固有言語を作ろうとしているのに、一方でgeneralityを求めてもいる。とはいえ、これはすべてのドメイン固有言語が潜在的に持ちうる矛盾です。 -->
+<!-- Let me put it another way: why are music programming languages built in such a patchwork manner, instead of being more like ordinary programming languages? It's a somewhat paradoxical question — we're trying to build a domain-specific language, and yet we're also seeking generality. But really, this is a contradiction that any domain-specific language potentially faces. -->
 
 <!-- _class: divider -->
 
@@ -145,7 +137,7 @@ Also I am making audio plugin version of mimium editor
 
 ## History of Computer Music Languages
 
-<!-- Musical programming languages, or computer music languages have a long history, but as their primary purpose was to play music on electronic calculators, since the 1980s they have been developed for systems capable of executing them in real time. In particular, as the early languages emerged in an era before displays and mice existed, it could be said that, in a sense, the choice of a programming language as an interface was simply the only option available. In that sense, we could view the languages developed from the 1990s onwards as having deliberately chosen the less conventional interface of a programming language. The pursuit of unique forms of expression that can only be achieved through programming languages may well have only begun relatively recently.-->
+<!-- Musical programming languages, or computer music languages, have a long history. Their primary purpose was to play music on electronic computers, and since the 1980s they've been developed for systems capable of executing in real time. The early languages emerged in an era before displays and mice existed, so in a sense, using a programming language as an interface was simply the only option available. From that perspective, we could view the languages developed from the 1990s onwards as having deliberately chosen the less conventional interface of a programming language. The pursuit of unique forms of expression that can only be achieved through programming may well have only begun relatively recently. -->
 
 
 ![History timeline](./assets/history-timeline.png)
@@ -156,7 +148,7 @@ Also I am making audio plugin version of mimium editor
 
 ## Why You Make a New Domain Specific Language?
 
-<!-- 音楽用の言語は、リアルタイムセーフに実行をするために動的なメモリ確保をせずに実行をしたり、クロススレッドセーフティを保証して実行をしなければならないという要件があります。それでは、モダンな汎用プログラミング言語であればそもそもこうした要件を満たしてライブラリとして実行してしまえるのではないでしょうか？ -->
+<!-- Music languages have requirements like avoiding dynamic memory allocation for real-time safety, and guaranteeing cross-thread safety. So then — couldn't a modern general-purpose language just satisfy those requirements and implement all of this as a library? -->
 
 - Because general-purpose language requires additional description in addition to essential audio processing content
     - Memory Management
@@ -167,7 +159,7 @@ Also I am making audio plugin version of mimium editor
 
 ---
 
-<!-- In fact, James McCartney, the creator of SuperCollider, has made an interesting comment. (Read) He goes on to mention that client-side languages such as Sonic Pi, which use SuperCollider as their backend, are actually implemented in the form of Ruby libraries. However, there are currently no examples of a general-purpose programming language library replacing the sound synthesis engine itself—such as SuperCollider—as a library.-->
+<!-- In fact, James McCartney, the creator of SuperCollider, made an interesting comment about this. (Read) He goes on to mention that client-side languages like Sonic Pi, which use SuperCollider as their backend, are actually implemented as Ruby libraries. However, there are currently no examples of a general-purpose programming language replacing the sound synthesis engine itself — something like SuperCollider — as a library. -->
 
 <!-- _class: quote -->
 
@@ -183,7 +175,7 @@ McCartney, James. "Rethinking the computer music language: SuperCollider." *Comp
 
 ---
 
-<!-- So, how is the situation of 2026? Unfortunately, there is still no genral purpose languages to satisfy the requirement for building audio domain specific languages as a library. C, C++ and Rust requires special care for handling memory management but the language with Garbage Collection like Go, is not really usable for realtime-use like audio processing as the garbage collection may randomly blocks process. Also, such a compiler languages are not really good at hot swapping of the codes, but the interpreter based interactive languages always rely on Garbage collection.そこで私が考えたのが、オーディオで使うことを第1の目的においた、汎用プログラミング言語を作るのはどうだろうというアプローチです。 -->
+<!-- So, how is the situation in 2026? Unfortunately, there's still no general-purpose language that satisfies all the requirements for building audio DSLs as a library. C, C++, and Rust require careful manual memory management. Languages with garbage collection like Go aren't really usable for real-time audio since the GC can randomly block the process. And compiled languages aren't great for hot-swapping code, while interpreter-based interactive languages always rely on garbage collection. And that's what led me to the idea — what if we design a general-purpose programming language with audio processing as its primary goal? -->
 
 ## Why Not Just Use an Existing General-Purpose Language?
 
@@ -195,6 +187,8 @@ McCartney, James. "Rethinking the computer music language: SuperCollider." *Comp
 So, what if we design **general programming language but primarily designed for audio processing?**
 
 ---
+
+<!-- With those reflections on existing languages in mind, I decided on mimium's design goals. SuperCollider's dynamic type system gives you concise, flexible notation, but the runtime system for live coding is complex and the codebase is enormous — so porting it to the web or microcontrollers isn't easy. ChucK, developed at Stanford, is great for sample-accurate scheduling, but it's hard to compose signal processing parametrically, and its live coding works by simply swapping instances, which means delay and reverb tails get cut off on update. Faust is a language specifically designed for DSP description, with very rigorously defined semantics, which lets it transpile to many platforms. But since it's focused purely on DSP synthesis, using it for live performance is difficult, and composing at the musical control level isn't straightforward either. And while its semantics are rigorous, it has an exotic syntax that's incompatible with other programming languages and has a steep learning curve. -->
 
 ## What About Existing Languages
 
@@ -210,7 +204,7 @@ So, what if we design **general programming language but primarily designed for 
   <td>Strict formal semantics</td>
 </tr>
 <tr class="section-break">
-  <td rowspan="2" style="vertical-align:middle"><strong>Issue</strong></td>
+  <td rowspan="2" style="vertical-align:middle"><strong>Weakness</strong></td>
   <td>Less Portable</td>
   <td>UGens not First-class</td>
   <td>Exotic Notation</td>
@@ -218,12 +212,14 @@ So, what if we design **general programming language but primarily designed for 
 <tr>
   <td>Huge Codebase</td>
   <td>Delay/reverb breaks on live-coding</td>
-  <td>Can't go out of signal processing world</td>
+  <td>Not Live-Codable</td>
 </tr>
 </tbody>
 </table>
 
 ---
+
+<!-- Taking those shortcomings into account, I settled on mimium's design goals. First, the syntax should be familiar — close to standard programming languages like JS or Rust. Second, no special types for signal processors or signal data — everything should be expressible through plain function definition and application. This is achievable by taking inspiration from Faust's semantics: define feedback and delay as minimal primitive stateful operations. And for memory management, the goal is to avoid heap allocation as much as possible. -->
 
 ## Goal: A More Ordinary Programming Language
 
@@ -235,7 +231,7 @@ So, what if we design **general programming language but primarily designed for 
 
 ---
 
-<!-- というわけで、言語の詳細な設計について話します。mimiumは、ラムダ計算と呼ばれる、ほぼすべての関数型言語の理論的基盤を拡張した、ラムダmmmという計算体系をもとにしています。 -->
+<!-- So let me get into the details of the language design. mimium is based on a formal calculus called λmmm, which is an extension of the lambda calculus — the theoretical foundation underlying pretty much all functional programming languages. -->
 
 <!-- _class: divider -->
 
@@ -246,7 +242,7 @@ So, what if we design **general programming language but primarily designed for 
 
 ---
 
-<!-- この言語設計屋さんにしか伝わらないスライドは退屈だと思うので詳細はスキップしますが、mimium固有の部分はfeed、これはフィードバックを表す式ですね、それとディレイがプリミティブとして組み込まれているという点です。より具体的なコードを使って説明していきましょう。 -->
+<!-- I know this slide might only make sense to programming language theorists, so I'll skip the details — but the parts unique to mimium are the `feed` expression for feedback, and `delay`, both built in as primitives. Let's look at some concrete code examples to make this clearer. -->
 
 ## λmmm: Simply Typed, Call-by-Value Lambda Calculus
 
@@ -303,7 +299,7 @@ $$
 
 ---
 
-<!-- 最もmimiumの動作を単純かつわかりやすく表したコードが、1ポールローパスフィルタ、つまり積分器ですね。自身の計算結果を任意の割合でインプットとミックスするというコードです。mimiumはこのような、rustに近いシンタックスを持っていますが、selfキーワードの意味が大きく異なります。関数ないでselfを参照すると、その関数の1サンプル前の計算結果を取得することができます。これが信号処理におけるフィードバック接続の記述に相当します。つまり、この関数は関数でありながら毎サンプル異なる計算結果を返す、ステートフルな関数です。ただし、毎回違うと言っても、0サンプル目は0に初期化され毎回決定的に計算されるため、毎回同じシーケンスを返すということが重要ですね。 -->
+<!-- The simplest and clearest way to show how mimium works is this one-pole low-pass filter — basically an integrator. It mixes the current input with its own previous output at some ratio. The syntax looks a lot like Rust, but the `self` keyword has a very different meaning here. Inside a function, `self` gives you the return value of that function from one sample ago. That's how you express a feedback connection in signal processing. So this function is stateful — it returns a different value each sample. But importantly, it always starts from zero at sample zero and computes deterministically, so given the same input, it always produces the same sequence. -->
 
 ## 1-Pole Filter (Integrator)
 
@@ -319,7 +315,7 @@ fn onepole(x, ratio){
 
 ---
 
-<!-- より拡張して一般的なイコライザで使われるbiquadフィルタを書いてみるとこのような形になります。実装の詳細は省きますが、selfのデータ型は関数の返り値の型と一致するのでポリモーフィックに扱えるということがわかります。 -->
+<!-- Let's extend this further and look at a biquad filter — the kind you'd find in a typical equalizer. I'll skip the implementation details, but notice that the type of `self` always matches the function's return type, which means it's polymorphic — it adapts to whatever the function returns. -->
 
 ## Biquad Filter
 
@@ -340,7 +336,7 @@ pub fn biquad(x,coeffs){
 
 ---
 
-<!-- selfがプリミティブとしてフィードバック接続を記述するものだったのと同様、delayも組み込み関数です。ディレイは、最大ディレイタイム、インプットシグナル、遅延時間の3つの引数を取ります。ここではフィードバックと組み合わせることでシンプルなモノラルフィードバックディレイを記述しています。 -->
+<!-- Just like `self` is a primitive for expressing feedback, `delay` is also a built-in function. It takes three arguments: the maximum delay size, the input signal, and the actual delay length. Here, we combine it with `self` to write a simple mono feedback delay. -->
 
 ## Feedback Delay
 
@@ -355,7 +351,7 @@ fn fbdelay(input, time, fb, mix){
 
 ---
 
-<!-- エフェクトの例をいくつかみてきたので、オシレーターも作ってみましょう。selfを使えば、サンプルレートで動作する数値カウンターを作ることができます。それにモジュロを適用すれば、ノコギリ波のphasorが作れます。あとはそれをスケールして、sin関数に入れれば完成です。最後の関数で、パイプオペレーターと呼ばれる関数型特有の記法を使いました。これは単にlefthandの値をrighthandの関数に適用するという記法で、関数型言語ではポピュラーなものです。これはエフェクトのシグナルフローを、従来の言語ではメソッドチェーンで書いていたようなものを、mimiumでは単に関数へのパイプで書けることからmimiumでは頻繁に使用されます。 -->
+<!-- We've looked at a few effect examples, so let's make an oscillator. Using `self`, we can build a numerical counter running at sample rate. Apply modulo to that, and you get a sawtooth phasor. Then scale it and pass it through a sin function — done. In the last function, I used the pipe operator — that's functional programming notation that just applies the left-hand value to the right-hand function. It's common in functional languages, and in mimium it's used a lot for writing signal processing flows, which would otherwise be method chains in other languages. -->
 
 ## Sinewave Oscillator
 
@@ -377,7 +373,7 @@ pub fn sinwave(freq,phase=0){
 
 ---
 
-<!-- さて、ここまでは信号処理記述言語としての基本的な機能を見てきました。ここからは、mimiumがラムダ計算をもとにして、信号処理プロセッサを関数で記述しているからこそできる、より高度な抽象化を見ていきましょう。重要なのは、信号処理の基礎単位を関数としていることで、高階関数を使えば複雑な関数を合成できるということです。 -->
+<!-- So far we've looked at the basic features of mimium as a signal processing language. Now let's look at more powerful abstractions that become possible specifically because mimium is based on lambda calculus and represents processors as functions. The key point is that since the basic unit of signal processing is a function, we can compose complex processors using higher-order functions. -->
 
 <!-- _class: divider -->
 
@@ -387,7 +383,7 @@ pub fn sinwave(freq,phase=0){
 
 ---
 
-<!-- 高階関数というと、難しく聞こえますが、我々は音声合成で常にこのような問題を扱っています。例えばSupersawオシレーターは、複数のノコギリ波を抽象化して複製するようなものです。これをmimiumで、mapとfold関数を使うとこのように簡潔に記述することができます。ここでは、新しくバッククオーとと$マークを利用していますが、これは次に説明するmimiumの型安全なマクロ機能です。mimiumにはforループのような制御構造は、if文以外に存在しませんが、関数の定義と適用だけで十分に複雑なアルゴリズムを記述することができます。 -->
+<!-- Higher-order functions might sound intimidating, but we deal with exactly this kind of problem all the time in audio synthesis. Take a supersaw oscillator — it's essentially abstracting and duplicating multiple sawtooth waves. With mimium's map and fold functions, we can express this very concisely. You'll notice some new syntax here — the backtick and dollar sign — that's mimium's type-safe macro system, which I'll explain in a moment. mimium doesn't have control structures like for-loops, just if-expressions — but function definition and application alone is enough to express quite complex algorithms. -->
 
 <!-- _class: shrink -->
 
@@ -412,8 +408,7 @@ fn supersaw(){
 
 ---
 
-<!-- このマクロ機能は、ラムダ計算のバリエーションの中でもMultiStage Computationと呼ばれるものを採用していて、これは、Lispにおけるquoteとspliceのような、バッククオートで囲った式の中に$マークで別の式を埋め込むことができるというものです。特徴的な点は、マクロが展開されるよりも先に型のチェックと推論が完了しているという点です。これにより、マクロでありがちな、展開後の式が構文エラーを引き起こして、エラーの原因が分かりにくいという問題を防いでくれます。この問題は、類似する言語では特にFaustで顕著な問題のため、mimiumの一つ優れた点だと考えています。
-さらに、このマクロはコンパイル時に複雑な計算をあらかじめ済ませてしまうものだとも言えるので、例えばマクロとしてテキスト解析プログラムを実行することができれば、mimiumの上にさらに別のDSLを埋め込むことができるのです。 -->
+<!-- This macro system is based on something called Multi-stage Computation from lambda calculus theory. Think of it like quote and splice in Lisp — you can embed expressions inside backtick-quoted code using the dollar sign. What makes it distinctive is that type checking and inference are completed before the macro is expanded. This prevents a common macro problem where the expanded expression causes a cryptic syntax error that's hard to debug. That's actually a well-known pain point in Faust, so I consider this one of mimium's strengths. And since macros essentially let you run complex computations at compile time — if you run a text parser as a macro, for instance, you can embed an entirely different DSL inside mimium. -->
 
 ## Multi-stage Computation (Typed Macro)
 
@@ -421,11 +416,11 @@ fn supersaw(){
     - Type checking & inference is done before the macro is expanded
 - Compile time computation can be extended in various way
 - For instance, if text parsing program is executed in compile-time computation?
-    - **DSL on mimium**!
+    - Embed **another DSL on mimium**!
 
 ---
 
-<!-- 実際、DSLとして、uzulangと呼ばれるTidalCyclesやStrudelといった言語で用いられる、リズムパターンの抽象化に特化した言語をmimium上で実装してみた例がこちらです。mini関数というものの中で呼ばれているのは、mini-notationと呼ばれるリズムパターンを短く記述するための特殊記法で、この言語のパーサーはRustではなくmimiumで書かれています。 -->
+<!-- Here's an actual example: I implemented a DSL called uzulang on top of mimium — it's the same notation used in TidalCycles and Strudel for expressing rhythmic patterns. Inside the `mini` function, you can see the mini-notation — a compact syntax for describing rhythmic patterns. Importantly, the parser for this notation is written in mimium itself, not in Rust. -->
 
 ## mini-notation DSL on mimium
 
@@ -445,13 +440,19 @@ fn dsp(){
 }   
 ```
 
+<div class="caption">
+
+script inside `mini` function is embedded DSL on mimium
+
+</div>
+
 ---
 
 <!-- _class: divider -->
 
-<!-- ここまで、mimiumではどのようにDSPアルゴリズムを記述できるかをみてきました。マクロ機能は特にユニークではありますが、概ね言語のカバーしている範囲としては、例えばFaustや他にはCMajorといった言語の機能に近しいものといえます。次にmimiumがそれらの言語と比較してもう一つユニークな点として、 ライブコーディング機能について話していきます。-->
+<!-- So we've covered how you write DSP algorithms in mimium. The macro system is quite unique, but in terms of overall coverage, mimium is broadly comparable to languages like Faust or CMajor. Now I want to talk about another feature that really sets mimium apart from those languages — live coding. -->
 
-<div class="label">Design</div>
+<div class="label">Unique Features</div>
 
 # Live Coding
 
@@ -459,7 +460,7 @@ fn dsp(){
 
 ## Live coding in mimium
 
-<!-- mimiumのライブコーディング機能は、非常に単純なものです。VSCodeやCLIでファイルを実行中に、ファイルの内容を変更して、上書き保存する。それだけで音声が自然に引き継がれます。デモンストレーションをしてみましょう。このコードでは、ループするメロディにフィードバックディレイがかかっています。試しにフレーズの速度を変えてみましょう。ディレイの音が途切れないまま新しいメロディがなっていることがわかりますか？他にもディレイのフィードバック量を変えてみたり・・・ディレイのインプットを0にしたまま、フィードバックレートを1にしてみましょう。これは非常に奇妙なコードです。インプットに何も入れていないのに音が鳴り続けています。これがmimiumのライブコーディング機能です。実のところ、このライブコーディング機能はある種の副産物として生まれたものなのですが、結果として他の言語とは大きく異なるユニークな機能となっています。このライブコーディング機能では、ランタイムをmodifyするのではなく、新しいバーチャルマシンを毎回作り直して丸ごとスワップするということを上書き保存のたびに繰り返しているのです。マシンを変更しないので私はこれをStatic Live Codingという、これまた矛盾しているように聞こえる呼び方をしていますが、この仕組みはランタイムの構造の説明の最後に行うとしましょう。　-->
+<!-- mimium's live coding is actually very simple. While a file is running in the VS Code extension or CLI, you just edit the file and save — and the sound updates naturally. Let me do a quick demo. This code has a looping melody with a feedback delay on it. Let's try changing the tempo of the phrase. You can hear the new melody come in while the delay tail keeps going without cutting out, right? You can also try changing the feedback amount... and now let's set the delay input to zero and the feedback rate to one. This is a very strange state — nothing is going in, but sound keeps coming out. That's mimium's live coding. It was actually something of a by-product of the design, but it ended up being quite unique compared to other languages. Rather than modifying the existing runtime, mimium compiles a completely new virtual machine from scratch and swaps the whole thing on every save. Since we're not modifying the machine, I call this "Static Live Coding" — which sounds contradictory, I know. I'll explain how it works at the end of the implementation section. -->
 
 - In mimium native CLI, when user update the code and save, the sound are automatically updated to newer code
 - The tail of feedback delay or reverbration are kept naturally on update
@@ -498,7 +499,7 @@ examples/livecoding-demo.mmm
 
 <!-- _class: divider -->
 
-<!-- ここまで、mimiumがどのような機能を持っているかを見てきました。ここからは、これらの機能がどのように実装されているかを見ていきましょう。 -->
+<!-- So we've gone through what mimium can do. Now let's look at how it's actually implemented under the hood. -->
 
 <div class="label">Implementation</div>
 
@@ -506,7 +507,7 @@ examples/livecoding-demo.mmm
 
 ---
 
-<!-- これは、mimiumのバーチャルマシンランタイムの構造を簡単に表したものです。VMバックエンドでも、WASMバックエンドでも、Rustトランスパイラであっても、概ねこのモデルに沿った動作をしています。少し複雑に見えますが、基本的には、一般的なレジスタマシンの構造に沿ったものになっています。プログラムカウンタとコールスタックといったものですね。プログラムは静的変数のコレクションと、関数プロトタイプの列があり、関数プロトタイプはバイトコードの命令列を保持しています。ランタイムでは、ほとんどの値は、ヒープメモリではなくスタック上でやりとりされます。mimiumは値呼びラムダ計算を元にしていますから、関数の呼び出し時にほとんどの引数はコピーされることになります。ヒープ管理されるのは、クロージャと呼ばれる一部の関数のインスタンスと、配列、文字列といったデータだけです。これらのデータは参照カウントを用いてガベージコレクションされます。mimiumに固有のデータ構造は、State Storageと呼ばれる部分です。これはこれからより詳しく解説しましょう。-->
+<!-- This diagram gives a rough overview of mimium's virtual machine runtime. Whether it's the VM backend, WASM, or the Rust transpiler, they all follow roughly this same model. It might look a bit complex, but it's basically a standard register machine architecture — you've got a program counter, a call stack, and so on. The program consists of a collection of static variables and a list of function prototypes, each holding a sequence of bytecode instructions. At runtime, most values live on the stack rather than the heap. Since mimium is based on call-by-value lambda calculus, most arguments are copied when functions are called. The only things that go on the heap are closures, arrays, and strings — and those are garbage collected using reference counting. The part unique to mimium is what I call the State Storage, and I'll explain that in more detail next. -->
 
 ![bg fit](./assets/lambdammm_vm_structure.svg)
 
@@ -515,7 +516,7 @@ examples/livecoding-demo.mmm
 
 ## Relatively Moving Pointer Model
 
-<!-- コードexampleで説明した通り、mimiumでは単なる関数として、ディレイやフィードバックといった状態を変化させる操作を表現するため、ランタイムではこれらを適切に取り扱う必要があります。こうした状態操作のカプセル化は、通常の言語では例えばクラスやクロージャ、あるいは状態モナドといった概念を通じて行われます。しかしmimiumではいずれとも異なるモデルを採用しています。これを私はrelatively moving pointer modelと呼んでいます。具体的なコード例で考えてみましょう。先ほどコードの例で見せた、フィードバックディレイを異なるディレイタイム、フィードバック量で3回適用するようなコードを考えましょう。このコードでは少し特殊な表記を使っていますがこれはmimiumのマクロパイプと呼ばれる部分適用のための機能で、lefthand operandをrighthandのunderscoreに置き換えるという意味合いです。このコードで、それぞれのフィードバックディレイは異なるインスタンスとして解釈されるべきです。このコードはランタイム上でどのように表現されるでしょうか？-->
+<!-- As we saw in the code examples, mimium expresses stateful operations like delay and feedback as plain functions, so the runtime needs to handle these properly. In most languages, state encapsulation like this is done through classes, closures, or state monads. But mimium uses a different model — I call it the Relatively Moving Pointer Model. Let's look at a concrete example. Here's the feedback delay from earlier, applied three times with different delay times and feedback amounts. The `||>` notation is a macro pipe — it's partial application that substitutes the left-hand operand into the underscore on the right. Each of these three `fbdelay` calls needs to be treated as a separate instance. So how does the runtime represent that? -->
 
 ```rust
 fn fbdelay(input, time, fb, mix){
@@ -536,7 +537,7 @@ fn dsp(input){
 
 ---
 
-<!-- 先ほどのコードを、低レベルマシンやトランスパイルされたRustコードでの擬似コードとして表現するとこのような形になります。まず、このコードで管理されるDSPの内部状態は、すべて1次元の単純な配列として管理されています。それに加えて、配列のどの部分からデータを取り出すのかを指す単一のポインタの組み合わせでデータを管理します。 fbdelay関数を見てみましょう。feedbackを実行するときには、関数の開始時点でポインタ一から一つデータを取り出してスタックに移します。そのあとディレイを実行する必要があるわけですが、そのときにまずポインタ位置を一つシフトする命令を実行し、その位置から任意の長さをディレイ用のリングバッファとして解釈してデータをアップデートします。最後に、もう一度selfの返り値を書き込む必要があるので、ポインタ位置を戻してからデータ書き込みをします。さて、dsp関数ではこれらはどうなっているでしょうか。fbdelay関数を一回呼び出すたびに、dsp関数ではポインタ位置をselfとリングバッファ分オフセットしてから繰り返し実行しています。これにより、fbdelayは毎回同じコードを実行しながらも、異なるデータに対してアップデートを実行することが可能になります。キーポイントは、ポインタの移動が絶対一ではなく、相対オフセットとして表現されている点です。これにより、fbdelay関数は同じオペレーションでも異なるインスタンスのように振る舞うことができるのです。これはとても重要なことで、トランスパイラを実装する際にも、mimium上の関数をクラスなどに変換することなく、そのまま関数としてマップすることが可能なため、実装の単純さに大きく貢献しています。-->
+<!-- This is a pseudo-code representation of what the lower-level machine or transpiled Rust code looks like. First, all the internal DSP state in this code is managed as a single flat array. On top of that, there's a single pointer telling you where in the array to read and write. Let's look at fbdelay. When executing the feedback, at the start of the function we pull one value from the pointer position onto the stack. Then to handle the delay, we shift the pointer forward by one, and interpret that region as a ring buffer, updating it. Finally, we need to write back the return value for `self`, so we move the pointer back and write the data. Now in the dsp function — each time fbdelay is called, dsp offsets the pointer by the amount of state that fbdelay uses, then calls it again. This way, fbdelay always executes the same code, but operates on different data each time. The key insight is that pointer movement is expressed as a relative offset, not an absolute address. That's what allows the same fbdelay function to behave like separate instances. And this is really important for the transpiler too — functions in mimium can map directly to functions in the target language without converting them to classes, which keeps the implementation much simpler. -->
 
 ## Relative Moving Pointer Model
 
@@ -583,7 +584,7 @@ fn dsp(input){
 
 ---
 
-<!-- さて、この状態データが1次元に並んでいるということが、ライブコーディング機能にとっても実は重要です。なぜなら、この状態データは、ルートのdsp関数のコールツリーに従って配置されているため、コールツリー同士の構造の比較をもとにして、共通部分を抽出することができるからです。Web技術に詳しい人は、ReactがVirtual DOMで似たようなことをやっていることをイメージしてください。アルゴリズムとしては、Longest Common Subsequence(LCS)という、一般的なテキストや木構造データの比較に使われるものをストレートに使用しています。この構造比較から、2バージョンのVM間で共通している枝を取り出し、古いマシンから新しいマシンへデータをコピーするパッチのシーケンスを生成しています。 -->
+<!-- Now, the fact that all this state data is laid out in a flat linear array turns out to be crucial for live coding as well. Because the state is ordered according to the dsp function's call tree, we can structurally compare two call trees and find what they have in common. If you're familiar with web development, think of how React does something similar with the Virtual DOM. The algorithm we use is Longest Common Subsequence — the standard algorithm for comparing text and tree-structured data. From that structural comparison, we extract the branches shared between two versions of the VM and generate a sequence of patches to copy state data from the old machine into the new one. -->
 
 ## RMP model and Live Coding
 
@@ -596,7 +597,7 @@ fn dsp(input){
 
 ---
 
-<!-- 例えばこんなコードを考えてみましょう。 fmosc関数という、オシレータの周期をまた別のオシレーターで変化させる関数があります。fmoscはosc関数というのに依存していて、osc関数ははじめは単なるサイン波です。dsp関数は最初、2つのfmoscと1つのoscを利用しています。ここから、osc関数の定義を変化させてphasor関数と2回使うものにします。またdsp関数からはosc関数を1つ削除します。この時、fmoscでもともと利用されていたphasorの位相の蓄積は、コードをアップデートしたときにもそのまま自然に引き継げそうに見えます。この直感を実現するのがmimiumのライブコーディングです。-->
+<!-- Let me walk through an example. We have a function called `fmosc` that modulates an oscillator's frequency with another oscillator. `fmosc` depends on `osc`, which starts out as a simple sine wave. Initially, `dsp` uses two `fmosc` calls and one standalone `osc`. Then we change `osc` to use `phasor` twice, and remove one `osc` from `dsp`. At that point, intuitively, you'd expect the phase accumulation already happening inside `fmosc`'s phasors to carry over naturally — you don't want them to reset. That's exactly what mimium's live coding delivers. -->
 
 ```diff
 fn phasor(freq){
@@ -617,13 +618,13 @@ fn dsp(){
 
 ---
 
-<!-- コードのアップデートの過程を図にしました。ルートdsp関数のツリーは上から下のように変化します。osc関数の定義が変更されて新たにノードが増えているので、これらの新規追加ノードの状態は０初期化され、他のデータは引き継げます。 コンパイラは、LCSアルゴリズムを実行してパッチを生成します。このパッチは、1つ1つが単純なmemcpyオペレーションのようなものだと考えてください。コピー元のアドレス、コピー先のアドレス、コピーするデータのサイズの3つですね。これを、VMをスワップする瞬間に適用することでデータをコピーします。-->
+<!-- This diagram shows what happens during a code update. The root dsp call tree changes from top to bottom. Since osc's definition changed and new nodes were added, the state for those new nodes gets zero-initialized, while everything else carries over. The compiler runs the LCS algorithm to generate patches. Think of each patch as a simple memcpy operation — a source address, a destination address, and a size. These patches are applied at the moment the VM is swapped, which is how the state gets transferred. -->
 
 ![](assets/livecoding-workflow.svg)
 
 ---
 
-<!-- このシステムの良いところは、どんなにコードのサイズが大きくても、パッチを生成するまでの計算はオーディオスレッドをブロックすることなく行える点です。オーディオスレッドの停止時間はあくまでコードの構造的な差分にのみ依存します。そしてライブコーディングにおいては、一気にコードを書き換えることはあまり多くなく、少量の書き換えとアップデートを繰り返すことが普通です。このシステムにより、ランタイム側には複雑なスレッドを跨ぐ同期システムを実装することなく、オーディオを途切れさせないことが可能になるのです。 またライブコーダーは、現在のランタイムの状態がどうなっているかを頭に入れてそれを破壊的に変更していくのではなく、現在テキスト上で記述しているアルゴリズムを変更していくことに集中できるという、メンタルモデルの違いも大きなものです。-->
+<!-- What's nice about this approach is that no matter how large the codebase is, generating the patches happens off the audio thread. The audio thread is only blocked for as long as it takes to apply the structural diff — which is typically very small, because in live coding you usually make incremental changes rather than rewriting everything at once. This means we don't need any complex cross-thread synchronization in the runtime to keep audio seamless. There's also a meaningful difference in mental model: instead of having to keep track of the current runtime state and carefully modify it in place, you can just focus on the algorithm as it's written in the text. -->
 
 ## Static Live coding
 
@@ -641,17 +642,19 @@ fn dsp(){
 
 ---
 
-<!-- このベンチマークでは、4つのプラットフォームを比較しました。Rustトランスパイラの性能を測るために、Rustで利用可能なプラットフォームを選んでいます。1つは、PuredataのライブラリlibpdのRustバインディング。 2つ目はFaustのRustバックエンド。コンパイルオプションは特に指定していません。3つ目は、RustのネイティブDSPライブラリとして代表的な、fundspライブラリ。それからmimiumです。VMインタプリタ、Wasm、Rustトランスパイラの3つを比較しています。比較内容は、サイン波オシレーターの加算合成を、10オシレータで比較したものが左、100オシレータが右です。縦軸は、1024サンプルを実行するのにかかった時間を表しているので、lower is betterです。wasmやVMの速度が遅いため、対数軸で表示していることに注意してください。結果としては、正直なところ、Puredataが如何に速くチューニングされているかに驚きました。まあただ、信号処理の記述の粒度の細かさではFaustやmimiumには劣るという点には留意する必要があります。mimiumのRustトランスパイラは、10オシレーターではRustネイティブライブラリであるfundspと同等のスピードが出せていることがわかります。ただし、100オシレーターになった時には掛かる時間が10倍より少し遅くなっていることがわかります。この傾向はFaustでも同じため、計算をバッファ単位で行うプラットフォームか、サンプルバイサンプルで行うものかの違いであることが推測されます。Faustよりも依然やや遅いという点では、Relative Moving Pointer Modelが理論的に持ちうる実行時コストからくるものだと私は推測しています。とはいえ、VMバックエンドが無駄かというと、そうでもありません。この程度でも基本的なDSPコードであればリアルタイム実行するには十分な程度のスピードは出ています。オシレーターを100個作るくらいであればオーディオドロップアウトをせずに動作させることが可能です。またVMインタプリタは、マクロの実行時にはすべてのプラットフォームで使用されているために依然必要なものです。mininotationパーサーのような、複雑なマクロコードを十分速く実行するにはVMでの実行が必要です。-->
+<!-- In this benchmark, I compared four platforms. I chose Rust-compatible platforms to evaluate the Rust transpiler — libpd's Rust bindings, Faust's Rust backend with default compile options, the fundsp library as a native Rust DSP library, and then mimium in three flavors: VM interpreter, WASM, and the Rust transpiler. The task is additive synthesis with sine wave oscillators — 10 oscillators on the left, 100 on the right. The vertical axis is time to process 1024 samples, so lower is better. Note the logarithmic scale, since the VM and WASM are much slower. Honestly, I was surprised by how well-tuned Pure Data is. Though keep in mind it operates at a coarser granularity than Faust or mimium. The Rust transpiler matches fundsp at 10 oscillators, but scales a little worse than 10x going to 100 — the same pattern Faust shows, probably due to the difference between buffer-based and sample-by-sample computation. The remaining gap versus Faust is likely the theoretical overhead of the Relatively Moving Pointer Model. That said, the VM backend isn't useless — it's still fast enough for basic real-time DSP, and you can run 100 oscillators without dropouts. Also, the VM interpreter is used by all backends for macro execution — for complex macro code like the mini-notation parser, you need the VM to run it fast enough. And importantly, the compiler currently does almost no optimizations. Constant folding, inlining — there's still a lot of room to improve on the mimium side. -->
 
 ![bg fit](assets/benchmark.png)
 
 ---
 
-<!--  -->
+<!-- So yes, mimium has been shown not to be ultra-fast. But that doesn't mean it's useless. One issue I see with music programming languages is that there are no shared metrics for evaluating them. And I think language design is fundamentally about making choices among trade-offs. Improving runtime speed generally requires more static analysis, which increases compile time. Finer-grained expression and performance tuning tend to make dynamic modification harder — just look at how most live coding languages only operate at MIDI-level signals. And if you try to tick all the boxes, the implementation becomes enormous and complex. Implementation simplicity is an underappreciated quality. A patchwork implementation leads to an ambiguous spec. Code size becomes a barrier for new contributors. Most music programming languages are still maintained mainly because their original author is still alive — SuperCollider being a notable exception. Whether a language could survive the loss of its creator deserves serious thought. mimium trades some runtime performance for simplicity. And it resolves the tension between performance and dynamic code modification through VM hot-swapping — which I think is a genuinely unique aspect. -->
 
 ![bg fit](assets/tradeoff_graph.svg)
 
 ---
+
+<!-- Alright, let me wrap up. -->
 
 <!-- _class: divider -->
 
@@ -661,23 +664,30 @@ fn dsp(){
 
 ---
 
+<!-- It's been over six years since I started building this language. At the beginning of the talk, I mentioned that DSLs carry an inherent contradiction — they aim for a specific domain while also wanting some degree of generality. The reason I put "multi-purpose" in the subtitle is because I've been wrestling with that philosophical question. I don't think programming languages should only exist to solve predefined problems — they should extend how you think, make computing enjoyable, and serve as tools for exploration. Recently I've been performing live with mimium and using the Rust transpiler to build my own VST plugins. I didn't start mimium with a fixed goal in mind, but it's becoming a genuinely useful and interesting tool — at least for me. mimium incorporates some modern PL theory like multi-stage computation, but there's still a lot more theory out there to bring in. And AI agents — something that didn't exist when I started designing this language — have turned out to be a really powerful tool for language implementation, even if I have complicated feelings about AI-generated audio. Language development is basically write-a-test, make-it-pass, repeat — which is a perfect fit for autonomous coding. So if today's talk sparked some curiosity, I'd encourage you to try designing your own language. -->
+
 ## Reflection on the Language Design
 
 - Multi-purpose: Programming language as a exploration tools without pre-determined role, not just a problem-solving tool
-- It's becoming useful tool, at lease for me
+- It's becoming useful tool, at least for me
 - There are more spaces to explore in the intersection of the PL theory and DSP theory
-- No unified evaluation criteria of the language
+- Agentic coding is especially powerfull for language development, let's try make new one
 
 ---
+
+<!-- There's still a lot I want to do with mimium. The Rust transpiler is still in early stages but it's becoming usable. I'd love to target a broader range of platforms — especially microcontrollers. A C++ backend would also be nice. I didn't cover this today, but mimium has a module system similar to Rust's, which is still pretty immature. A package manager for sharing code online would also be an important part of the ecosystem. On the type system side — I used map and fold today, and those functions need generic types. Generic support is still limited, so that's something I want to improve. I don't want to add too much complexity, but something like type classes or interfaces might be worth adding. Another thing I didn't mention is GUI integration, which is currently done through a plugin system inspired by Lua's design — I want to make that more accessible to other developers. That plugin system also covers MIDI and audio file access, but those don't work on the web platform yet, so I'd like to think about a more portable approach. And from my experience performing live with mimium — handling longer temporal structures at the composition level, beyond just DSP control, is something I'd like to revisit, whether as a library or as a language feature. -->
 
 ## Future development
 
 - More development of Rust & other transpilers (including microcontroller target)
 - Improving module system, and package manager?
-- Development of smantics for more macro temporal structure (composition)
-
+- Sophisticated polymorphism (maybe type class?)
+- Better GUI integration and plugin system
+- Development of semantics for more macro temporal structure (composition)
 
 ---
+
+<!-- That's everything. mimium is a functional music programming language based on lambda calculus. UGens are expressed as functions, enabling higher-order composition. With the type-safe macro system, you can embed other DSLs inside the language. And static live coding lets you hot-swap code naturally. Documentation is available at mimium.org, and contributions to the project are very welcome. -->
 
 ## Summary
 
@@ -685,7 +695,7 @@ fn dsp(){
 - UGens are first-class functions — enabling higher-order composition
 - Through type-safe macro, user can create another DSL on top of it
 - Static live coding through a structural comparison of the codes
-- Available at [https://mimium.org/](https://mimium.org/) · [https://github.com/tomoyanonymous/mimium-rs](https://github.com/tomoyanonymous/mimium-rs)
+- Available at [https://mimium.org/](https://mimium.org/) / [https://github.com/tomoyanonymous/mimium-rs](https://github.com/tomoyanonymous/mimium-rs)
 
 ---
 
