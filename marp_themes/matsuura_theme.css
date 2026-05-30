@@ -349,6 +349,18 @@ section.shrink pre code {
   overflow-wrap: break-word;
 }
 
+/* Keep code area dominant and pin the pointer diagram size on this specific slide */
+section.pointer-layout > p:has(> img) {
+  flex: 0 0 auto;
+  margin-top: 10px;
+}
+
+section.pointer-layout > p:has(> img) > img {
+  width: min(100%, 1180px);
+  max-height: 50%;
+  object-fit: contain;
+}
+
 /* ── Footer / page number ── */
 section.paginate::after {
   font-size: 0.55em;

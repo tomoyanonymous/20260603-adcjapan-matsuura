@@ -514,6 +514,7 @@ examples/livecoding-demo.mmm
 
 ---
 
+
 ## Relatively Moving Pointer Model
 
 <!-- As we saw in the code examples, mimium expresses stateful operations like delay and feedback as plain functions, so the runtime needs to handle these properly. In most languages, state encapsulation like this is done through classes, closures, or state monads. But mimium uses a different model — I call it the Relatively Moving Pointer Model. Let's look at a concrete example. Here's the feedback delay from earlier, applied three times with different delay times and feedback amounts. The `||>` notation is a macro pipe — it's partial application that substitutes the left-hand operand into the underscore on the right. Each of these three `fbdelay` calls needs to be treated as a separate instance. So how does the runtime represent that? -->
@@ -537,9 +538,12 @@ fn dsp(input){
 
 ---
 
+
+<!-- _class: pointer-layout -->
+
+
 <!-- This is a pseudo-code representation of what the lower-level machine or transpiled Rust code looks like. First, all the internal DSP state in this code is managed as a single flat array. On top of that, there's a single pointer telling you where in the array to read and write. Let's look at fbdelay. When executing the feedback, at the start of the function we pull one value from the pointer position onto the stack. Then to handle the delay, we shift the pointer forward by one, and interpret that region as a ring buffer, updating it. Finally, we need to write back the return value for `self`, so we move the pointer back and write the data. Now in the dsp function — each time fbdelay is called, dsp offsets the pointer by the amount of state that fbdelay uses, then calls it again. This way, fbdelay always executes the same code, but operates on different data each time. The key insight is that pointer movement is expressed as a relative offset, not an absolute address. That's what allows the same fbdelay function to behave like separate instances. And this is really important for the transpiler too — functions in mimium can map directly to functions in the target language without converting them to classes, which keeps the implementation much simpler. -->
 
-## Relative Moving Pointer Model
 
 <div class="code-cols">
 
@@ -579,8 +583,9 @@ fn dsp(input){
 
 </div>
 
-- *This is pseudo-code of the lower-level representation*
-- Function in mimium can be mapped into function in the other language
+![](assets/pointer_movement.svg)
+
+
 
 ---
 
@@ -594,8 +599,25 @@ fn dsp(input){
 - Take the diff of root `dsp` function call tree between 2 version
 - Generate "Patches" for copying available state data into newer state storage
 
+---
+
+<!-- Specifically, if we traverse each stateful operation, feedback, delay, and mem(mem is a one sample delay. it is distinct operation because it does not need to track read-write point of ring buffer.), reduced version of call tree can be derived and it is saved to the compiler. Call tree traversal usually have a problem of that may fall into infinite loop. However, it actually does not. Because the function used for higher order function and recursive function generates "closure"... think like closure is some kind of function instance. And State storage for closure is allocated on the instance, not on the global space. -->
+
+## RMP model and Live Coding
+
+```
+State  ::= Feed(Type)
+         | Mem(Type)
+         | Delay(Type,Max_Time)
+         | DirectFnCall(Vec(State))
+```
+
+- Reduced version of call tree can be derived
+- Recursive function call can be removed from this tree because it generates closure (kind of instance of function) so the tree traversal must stops
 
 ---
+
+## Code Example
 
 <!-- Let me walk through an example. We have a function called `fmosc` that modulates an oscillator's frequency with another oscillator. `fmosc` depends on `osc`, which starts out as a simple sine wave. Initially, `dsp` uses two `fmosc` calls and one standalone `osc`. Then we change `osc` to use `phasor` twice, and remove one `osc` from `dsp`. At that point, intuitively, you'd expect the phase accumulation already happening inside `fmosc`'s phasors to carry over naturally — you don't want them to reset. That's exactly what mimium's live coding delivers. -->
 
@@ -622,18 +644,28 @@ fn dsp(){
 
 ![](assets/livecoding-workflow.svg)
 
+<div class="caption">
+
+Each of "Patch" is like memcpy operation
+
+</div>
+
 ---
 
-<!-- What's nice about this approach is that no matter how large the codebase is, generating the patches happens off the audio thread. The audio thread is only blocked for as long as it takes to apply the structural diff — which is typically very small, because in live coding you usually make incremental changes rather than rewriting everything at once. This means we don't need any complex cross-thread synchronization in the runtime to keep audio seamless. There's also a meaningful difference in mental model: instead of having to keep track of the current runtime state and carefully modify it in place, you can just focus on the algorithm as it's written in the text. -->
+<!-- What's nice about this approach is that no matter how large the codebase is, generating the patches happens off the audio thread. The audio thread is only blocked for as long as it takes to apply the structural diff — which is typically very small, because in live coding you usually make incremental changes rather than rewriting everything at once. This means we don't need any complex cross-thread synchronization in the runtime to keep audio seamless. It means that, for example, let's say we want to adds transparent backends for microcontroller without operating system like arduino or daisy. The basic runtime still does not rely on complex synchronization mechanism in OS layer. There's also a meaningful difference in mental model: instead of having to keep track of the current runtime state and carefully modify it in place, you can just focus on the algorithm as it's written in the text. -->
 
 ## Static Live coding
 
+- Operation done solely with comparison of text source without integration of editor
 - Does not block audio thread until applying patch
 - Block duration depends on **structural difference of the code**, not the entire code size
-- Keep simplicity of the runtime implementation
+- Keep simplicity of the runtime implementation - transpiler still works without affects
 - User can focus on **current algorithm, not the runtime state**
 
 ---
+
+<!-- 最後に、パフォーマンスについてお話ししましょう。mimiumはultra-fastを目指して作られた言語というわけではありませんが、それでも極端に遅いことは問題です。実際どの程度の速度が出るのでしょうか。 -->
+
 <!-- _class: divider -->
 
 <div class="label">Measurement</div>
@@ -642,13 +674,13 @@ fn dsp(){
 
 ---
 
-<!-- In this benchmark, I compared four platforms. I chose Rust-compatible platforms to evaluate the Rust transpiler — libpd's Rust bindings, Faust's Rust backend with default compile options, the fundsp library as a native Rust DSP library, and then mimium in three flavors: VM interpreter, WASM, and the Rust transpiler. The task is additive synthesis with sine wave oscillators — 10 oscillators on the left, 100 on the right. The vertical axis is time to process 1024 samples, so lower is better. Note the logarithmic scale, since the VM and WASM are much slower. Honestly, I was surprised by how well-tuned Pure Data is. Though keep in mind it operates at a coarser granularity than Faust or mimium. The Rust transpiler matches fundsp at 10 oscillators, but scales a little worse than 10x going to 100 — the same pattern Faust shows, probably due to the difference between buffer-based and sample-by-sample computation. The remaining gap versus Faust is likely the theoretical overhead of the Relatively Moving Pointer Model. That said, the VM backend isn't useless — it's still fast enough for basic real-time DSP, and you can run 100 oscillators without dropouts. Also, the VM interpreter is used by all backends for macro execution — for complex macro code like the mini-notation parser, you need the VM to run it fast enough. And importantly, the compiler currently does almost no optimizations. Constant folding, inlining — there's still a lot of room to improve on the mimium side. -->
+<!-- In this benchmark, I compared four platforms. I chose Rust-compatible platforms to evaluate the Rust transpiler — libpd(library version of puredata)'s Rust bindings, Faust's Rust backend with default compile options, the fundsp library as a native Rust DSP library, and then mimium in three flavors: VM interpreter, WASM, and the Rust transpiler. The task is additive synthesis with sine wave oscillators — 10 oscillators on the left, 100 on the right. The vertical axis is time to process 1024 samples, so lower is better. Note the logarithmic scale, since the VM and WASM are much slower. Honestly, I was surprised by how well-tuned Pure Data is. Though keep in mind it operates at a coarser granularity than Faust or mimium. The Rust transpiler matches fundsp at 10 oscillators, but scales a little worse than 10x going to 100 — the same pattern Faust shows, probably due to the difference between buffer-based and sample-by-sample computation. The remaining gap versus Faust is likely the theoretical overhead of the Relatively Moving Pointer Model. That said, the VM backend isn't useless — it's still fast enough for basic real-time DSP, and you can run 100 oscillators without dropouts. Also, the VM interpreter is used by all backends for macro execution — for complex macro code like the mini-notation parser, you need the VM to run it fast enough. And importantly, the compiler currently does almost no optimizations. Constant folding, inlining — there's still a lot of room to improve on the mimium side. -->
 
 ![bg fit](assets/benchmark.png)
 
 ---
 
-<!-- So yes, mimium has been shown not to be ultra-fast. But that doesn't mean it's useless. One issue I see with music programming languages is that there are no shared metrics for evaluating them. And I think language design is fundamentally about making choices among trade-offs. Improving runtime speed generally requires more static analysis, which increases compile time. Finer-grained expression and performance tuning tend to make dynamic modification harder — just look at how most live coding languages only operate at MIDI-level signals. And if you try to tick all the boxes, the implementation becomes enormous and complex. Implementation simplicity is an underappreciated quality. A patchwork implementation leads to an ambiguous spec. Code size becomes a barrier for new contributors. Most music programming languages are still maintained mainly because their original author is still alive — SuperCollider being a notable exception. Whether a language could survive the loss of its creator deserves serious thought. mimium trades some runtime performance for simplicity. And it resolves the tension between performance and dynamic code modification through VM hot-swapping — which I think is a genuinely unique aspect. -->
+<!-- So yes, mimium has been shown not to be ultra-fast. But that doesn't mean it's useless. One issue I see with music programming languages is that there are no shared metrics for evaluating them. And I think language design is fundamentally about making choices among trade-offs. Improving runtime speed generally requires more static analysis, which increases compile time. Finer-grained expression and performance tuning tend to make dynamic modification harder — just look at how most live coding languages only operate at MIDI-level signals. Specializing to specific architecture makes runtimer performance faster but makes it hard to port to another platform. And if you try to tick all the boxes, the implementation becomes enormous and complex. Implementation simplicity is an underappreciated quality I think. A patchwork implementation leads to an ambiguous spec. Code size becomes a barrier for new contributors. Less people cares about the fact that, most music programming languages are still maintained mainly because their original author is still alive — SuperCollider being a notable exception. I feel it's serious problem whether the language can be maintained after the death of the original author. mimium trades some runtime performance for simplicity. And it resolves the tension between performance and dynamic code modification through VM hot-swapping — which I think is a genuinely unique aspect. -->
 
 ![bg fit](assets/tradeoff_graph.svg)
 
