@@ -65,15 +65,16 @@ Tomoya Matsuura　[me@matsuuratomoya.com](mailto:me@matsuuratomoya.com)
 ## What is mimium?
 
 <!-- So, what is mimium? mimium is a functional programming language for signal processing, implementing the minimum set of music-oriented features on top of a general-purpose language. It's developed in Rust, and the language itself has a Rust-like syntax, though its actual semantics are more functional.
-It runs on multiple backends. Usually it runs as a native runtime through the VS Code extension or CLI. It also runs in the browser — mimium has a web component widget and a web editor for making sound in real time using WebAssembly.
+It runs on multiple backends. Usually it runs as a native runtime through the VS Code extension or CLI. The extension automatically downloads command line tools and it also has basic language server for error reporting and basic autocompletion. It also runs in the browser — mimium has a web component widget and a web editor for making sound in real time using WebAssembly.
 I recently added even more backends. One is a Rust transpiler that converts entire mimium source code to Rust, so you can use it in production-level software like a VST plugin. I'm also building an audio plugin version of the mimium editor. -->
 
 
+- **Mi**nimal **M**usical med**IUM** - also sounds like 耳👂(Mimi:Ear)
 - A functional programming language for signal processing, implementing minimum music-oriented features on top of a general-purpose language
 - Developed in Rust
 - Rust-like syntax
 - Multiple Backends
-    - Native Execution via JIT compilation through WASM
+    - Native Execution via JIT compilation through WASM(VSCode Extension with Language Server)
     - Runs in the browser ([https://mimium-org.github.io/mimium-web-editor/](https://mimium-org.github.io/mimium-web-editor/))
     - Transpilation to Rust
     - VST/CLAP plugin (in progress)
@@ -115,6 +116,20 @@ I recently added even more backends. One is a Rust transpiler that converts enti
 
 ---
 
+<!-- Here is today's roadmap. First, I will talk about the motivation for developing the language and the basic principles behind its design. Then I will show several concrete examples of writing fundamental DSP algorithms in mimium. Next, I will give a short demo of mimium's live-coding feature, one of its distinctive capabilities. After that, I will explain how the runtime is actually implemented to support these language features. Then I will present performance benchmarks obtained from these implementations. Finally, I will introduce the plugin system that connects mimium's features to real-world use cases. -->
+
+## Table of Contents
+
+- Motivation and Language Design
+- Code Examples
+- Live Coding feature
+- Runtime Implementation
+- Plugin Extension & Embedding
+- Performance & Benchmark
+- Conclusion
+
+---
+
 <!-- _class: divider -->
 
 <!-- So, when I started designing mimium, what I was thinking was: sound programming languages are just too complicated. When you start learning Max, SuperCollider, or ChucK, you need to know hundreds of built-in primitive functions and a whole bunch of unit generators. Most of them aren't built on top of the language itself — they're implemented in C or C++, and the internal structure is a black box. Why are they so complicated? -->
@@ -148,7 +163,7 @@ I recently added even more backends. One is a Rust transpiler that converts enti
 
 ## Why You Make a New Domain Specific Language?
 
-<!-- Music languages have requirements like avoiding dynamic memory allocation for real-time safety, and guaranteeing cross-thread safety. So then — couldn't a modern general-purpose language just satisfy those requirements and implement all of this as a library? -->
+<!-- In today's OS environments, there are many constraints when building an audio language. To ensure real-time safety, we need to minimize dynamic memory allocation as much as possible and synchronize threads correctly. At the same time, modern programming languages provide abstractions for these concerns. So, could we build an audio DSL as a library or framework in an existing language, instead of designing a new language from scratch? -->
 
 - Because general-purpose language requires additional description in addition to essential audio processing content
     - Memory Management
@@ -159,7 +174,7 @@ I recently added even more backends. One is a Rust transpiler that converts enti
 
 ---
 
-<!-- In fact, James McCartney, the creator of SuperCollider, made an interesting comment about this. (Read) He goes on to mention that client-side languages like Sonic Pi, which use SuperCollider as their backend, are actually implemented as Ruby libraries. However, there are currently no examples of a general-purpose programming language replacing the sound synthesis engine itself — something like SuperCollider — as a library. -->
+<!-- In fact, James McCartney, the original author of SuperCollider, made an interesting comment about this. (Read) He goes on to mention that client-side languages like Sonic Pi, which use SuperCollider as their backend, are actually implemented as Ruby libraries. However, there are currently no examples of a general-purpose programming language replacing the sound synthesis engine itself — something like SuperCollider — as a library. -->
 
 <!-- _class: quote -->
 
@@ -175,7 +190,7 @@ McCartney, James. "Rethinking the computer music language: SuperCollider." *Comp
 
 ---
 
-<!-- So, how is the situation in 2026? Unfortunately, there's still no general-purpose language that satisfies all the requirements for building audio DSLs as a library. C, C++, and Rust require careful manual memory management. Languages with garbage collection like Go aren't really usable for real-time audio since the GC can randomly block the process. And compiled languages aren't great for hot-swapping code, while interpreter-based interactive languages always rely on garbage collection. And that's what led me to the idea — what if we design a general-purpose programming language with audio processing as its primary goal? -->
+<!-- So, how is the situation in 2026? Unfortunately, there's still no general-purpose language that satisfies all the requirements for building audio DSLs as a library. C, C++, and Rust require careful manual resource management. Languages with garbage collection like Go aren't really usable for real-time audio since the GC can randomly block the process. And compiled languages aren't great for hot-swapping code, while interpreter-based interactive languages always rely on garbage collection. And that's what led me to the idea — what if we design a general-purpose programming language with audio processing as its primary goal? -->
 
 ## Why Not Just Use an Existing General-Purpose Language?
 
@@ -238,15 +253,14 @@ So, what if we design **general programming language but primarily designed for 
 
 <div class="label">Language Design</div>
 
-# λmmm — Core Calculus
+# λ<sub>mmm</sub> — Core Calculus
 
 ---
 
 <!-- I know this slide might only make sense to programming language theorists, so I'll skip the details — but the parts unique to mimium are the `feed` expression for feedback, and `delay`, both built in as primitives. Let's look at some concrete code examples to make this clearer. -->
 
-## λmmm: Simply Typed, Call-by-Value Lambda Calculus
+## λ<sub>mmm</sub>: Based on Simply Typed, Call-by-Value Lambda Calculus
 
-<!-- Some Presenter note here. -->
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:0">
 <div style="display:flex;flex-direction:column;justify-content:space-between">
 
@@ -652,7 +666,9 @@ Each of "Patch" is like memcpy operation
 
 ---
 
-<!-- What's nice about this approach is that no matter how large the codebase is, generating the patches happens off the audio thread. The audio thread is only blocked for as long as it takes to apply the structural diff — which is typically very small, because in live coding you usually make incremental changes rather than rewriting everything at once. This means we don't need any complex cross-thread synchronization in the runtime to keep audio seamless. It means that, for example, let's say we want to adds transparent backends for microcontroller without operating system like arduino or daisy. The basic runtime still does not rely on complex synchronization mechanism in OS layer. There's also a meaningful difference in mental model: instead of having to keep track of the current runtime state and carefully modify it in place, you can just focus on the algorithm as it's written in the text. -->
+<!-- What's nice about this approach is that no matter how large the codebase is, generating the patches happens off the audio thread. The audio thread is only blocked for as long as it takes to apply the patches — which is typically very small, because in live coding you usually make incremental changes rather than rewriting everything at once. This means we don't need any complex cross-thread synchronization in the runtime to keep audio seamless. It means that, for example, let's say we want to adds transpiler backends for microcontroller without operating system like arduino or daisy. The basic runtime still does not rely on complex synchronization mechanism in OS layer. So it keeps runtime's portability. 
+
+There's also a meaningful difference in mental model: instead of having to keep track of the current runtime state and carefully modify it in place, you can just focus on the algorithm as it's written in the text. -->
 
 ## Static Live coding
 
@@ -664,7 +680,7 @@ Each of "Patch" is like memcpy operation
 
 ---
 
-<!-- 最後に、パフォーマンスについてお話ししましょう。mimiumはultra-fastを目指して作られた言語というわけではありませんが、それでも極端に遅いことは問題です。実際どの程度の速度が出るのでしょうか。 -->
+<!-- Finally, let's talk about performance. mimium was not designed solely to be ultra-fast, but being extremely slow would still be a serious problem. So, how fast is it in practice? -->
 
 <!-- _class: divider -->
 
@@ -686,7 +702,150 @@ Each of "Patch" is like memcpy operation
 
 ---
 
-<!-- Alright, let me wrap up. -->
+<!-- Since we still have a little time, let me explain one more point where mimium differs from DSP languages such as Faust and CMajor: the plugin system. The plugin here I mean is nothing related to Audio/VST plugin but it's plugin for mimium. For example, Faust can call functions defined in C, but those are generally limited to pure mathematical functions, and calling stateful functions is not generally supported. In mimium, functions defined in Rust can be called relatively easily through the plugin system. The plugin system also allows arbitrary hooks, such as at system startup or at sample-processing timing, which makes it possible to call functions that handle state. -->
+
+
+
+<!-- _class: divider -->
+
+<div class="label">Extension</div>
+
+# Plugin System
+
+---
+
+<!-- In the native version of mimium, features such as MIDI input, a simple audio-file sampler, GUI parameter control, and wave-scope visualization are currently provided through the plugin system. Even some literal value like samplerate and current time via reserved value "now" from the audio driver, while partly treated as special cases, is basically exchanged via the plugin system. Plugin developers can add their own plugins to mimium by using several procedural macros. These plugins can also be loaded dynamically, making it possible to provide new features without rebuilding all of mimium. -->
+
+## Plugin System
+
+- mimium can call external Rust functions through plugin system
+- Native extensions like MIDI, Audio File Sampler, GUI system are implemented with this manner
+- Even audio driver(`samplerate` and `now` literals) and basic scheduler are implemented with plugin system
+- The plugin developer can define their own plugin through `SystemPlugin` trait and `mimium_export_plugin!` macro.（Dynamically loadable）
+
+
+---
+
+<!-- Let's look at an actual code example. This is the most basic sampler example. In this code, Sampler_mono and Probe are plugins, and you may have already seen Probe in earlier examples. These functions are invoked with an exclamation mark, which is shorthand for a macro mechanism where the called function returns a code fragment and that fragment is embedded. For a sampler, for example, loading audio from a file into memory should happen only once at startup, so it is provided as a macro. Otherwise, it would imply loading the file on every sample. -->
+
+## Audio File Sampler Example
+
+```rust
+fn counter(){
+    self+1.0 
+}
+//add -1.0 offset so that the counter start from 0 at t=0
+fn dsp(){
+    let sampler = Sampler_mono!("../tests/assets/konnichiwa.aif")
+    let player = sampler.player
+    let len = sampler.length
+    (counter()-1.0)%len 
+    |> player 
+    |> Probe!("out")
+}
+```
+
+`foo!(bar)` is the shorthand for macro invocation `$(foo(bar))`
+
+---
+
+<!-- After macro expansion, this code is rewritten as follows. get_sampler and probe_intercept are functions provided by plugins, but they are usually invisible to users. For example, when loading multiple files, every Sampler_mono call is replaced with a get_sampler call, while the internal argument increments as 0, 1, 2, and so on. These are internal IDs corresponding to file names managed by the plugin. The Probe function works similarly. From the user side, probe_intercept appears to simply return the input value as-is. In practice, it sends the received value to the GUI for graph display. Here as well, the probe name is internally mapped to an internal ID. -->
+
+## Audio File Sampler Example
+
+```rust
+fn counter(){
+    self+1.0 
+}
+//add -1.0 offset so that the counter start from 0 at t=0
+fn dsp(){
+    let sampler = _get_sampler(0) //0 is internal id
+    let player = sampler.player
+    let len = sampler.length
+    (counter()-1.0)%len 
+    |> player 
+    |> _probe_intercept(0)//0 is internal id too
+}
+```
+
+After the macro expansion
+
+---
+
+<!-- On the Rust side, these plugins are implemented in this style. The macro API for plugin implementation is still somewhat unstable, so I will not go too deep here, but in principle you can export a function by annotating it with mimium_plugin_fn or mimium_plugin_macro. Macro functions mainly operate at the AST level and typically return a code fragment of type Code. Runtime functions can export primitive-to-primitive functions, and the Rust macros validate type-system consistency with mimium. -->
+
+<small>
+
+```rust
+#[derive(Default)]
+pub struct SamplerPlugin {
+    sample_buffers: Vec<Arc<Vec<f64>>>,
+    sample_namemap: HashMap<String, usize>,
+}
+impl SamplerPlugin {
+    ...
+    #[mimium_plugin_macro]
+    pub fn make_sampler_mono(&mut self, v: &[(Value, TypeNodeId)]) -> Value {
+        ...
+        Value::Code(Self::sampler_record_expr(idx, sample_length))
+    }
+    #[mimium_plugin_fn]
+    pub fn get_sampler(&mut self, pos: f64, file_idx: f64) -> f64 {
+        let idx = file_idx as usize;
+        let samples = self.sample_buffers.get(idx);
+        match samples {
+            Some(vec) => interpolate_vec(vec, pos),
+            None => {
+                mimium_lang::log::error!("Invalid file index: {idx}");
+                0.0
+            }
+        }
+    }
+}
+
+```
+
+</small>
+
+
+---
+
+<!-- Finally, we define metadata for exporting as a dynamic library. The export declarations appear again here and feel redundant, so I would like to improve this in the future. There is a reason: GUI functions such as Probe are generic functions that can accept not only scalar numbers but also numeric tuples (stereo or multichannel signals), and work as multichannel probes. Plugins with generic functions need to interact with the compiler during type inference, which makes the behavior more complex. I think this may be excessive for typical users. -->
+
+<small>
+
+
+```rust
+mimium_export_plugin! {
+    plugin_type: SamplerPlugin,
+    plugin_name: "mimium-symphonia",
+    plugin_author: "mimium-org",
+    capabilities: {
+        has_audio_worker: false,
+        has_macros: true,
+        has_runtime_functions: true,
+    },
+    runtime_functions: [
+        ("__get_sampler", get_sampler),
+    ],
+    macro_functions: [
+        ("Sampler_mono", make_sampler_mono),
+    ],
+    type_infos: [
+        { name: "Sampler_mono",
+          sig: SamplerPlugin::sampler_mono_signature(), stage: 0 },
+        { name: "__get_sampler",
+         ty_expr: function!(vec![numeric!(), numeric!()], numeric!()), 
+         stage: 1 },
+    ],
+}
+```
+
+</small>
+
+---
+
+<!-- Alright, I think I talked almost all of topics now, let me wrap up. -->
 
 <!-- _class: divider -->
 
