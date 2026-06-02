@@ -20,9 +20,11 @@ My presentation is about my programming language mimium, which is mainly for sig
 
 ADC Japan — June 3, 2026
 
-Tomoya Matsuura　[me@matsuuratomoya.com](mailto:me@matsuuratomoya.com)
+Tomoya Matsuura/松浦知也　[me@matsuuratomoya.com](mailto:me@matsuuratomoya.com)
 
 </div>
+
+<img src="./assets/qrcode.png" alt="" style = position:absolute;top:60px;right:80px;height:8em;width:auto;>
 
 <img src="./assets/license.svg" style="position:absolute;bottom:60px;right:80px;height:2em;width:auto;opacity:0.7">
 
@@ -65,8 +67,7 @@ Tomoya Matsuura　[me@matsuuratomoya.com](mailto:me@matsuuratomoya.com)
 ## What is mimium?
 
 <!-- So, what is mimium? mimium is a functional programming language for signal processing, implementing the minimum set of music-oriented features on top of a general-purpose language. It's developed in Rust, and the language itself has a Rust-like syntax, though its actual semantics are more functional.
-It runs on multiple backends. Usually it runs as a native runtime through the VS Code extension or CLI. The extension automatically downloads command line tools and it also has basic language server for error reporting and basic autocompletion. It also runs in the browser — mimium has a web component widget and a web editor for making sound in real time using WebAssembly.
-I recently added even more backends. One is a Rust transpiler that converts entire mimium source code to Rust, so you can use it in production-level software like a VST plugin. I'm also building an audio plugin version of the mimium editor. -->
+It runs on multiple backends.  -->
 
 
 - **Mi**nimal **M**usical med**IUM** - also sounds like 耳👂(Mimi:Ear)
@@ -82,9 +83,7 @@ I recently added even more backends. One is a Rust transpiler that converts enti
 
 ---
 
-<!-- So, what is mimium? mimium is a functional programming language for signal processing, implementing the minimum set of music-oriented features on top of a general-purpose language. It's developed in Rust, and the language itself has a Rust-like syntax, though its actual semantics are more functional.
-It runs on multiple backends. Usually it runs as a native runtime through the VS Code extension or CLI. It also runs in the browser — mimium has a web component widget and a web editor for making sound in real time using WebAssembly.
-I recently added even more backends. One is a Rust transpiler that converts entire mimium source code to Rust, so you can use it in production-level software like a VST plugin. I'm also building an audio plugin version of the mimium editor. -->
+<!-- Usually it runs as a native runtime through the VS Code extension or CLI. The extension automatically downloads command line tools and it also has basic language server for error reporting and basic autocompletion. -->
 
 ## mimium in VS Code
 
@@ -94,9 +93,8 @@ I recently added even more backends. One is a Rust transpiler that converts enti
 
 ---
 
-<!-- So, what is mimium? mimium is a functional programming language for signal processing, implementing the minimum set of music-oriented features on top of a general-purpose language. It's developed in Rust, and the language itself has a Rust-like syntax, though its actual semantics are more functional.
-It runs on multiple backends. Usually it runs as a native runtime through the VS Code extension or CLI. It also runs in the browser — mimium has a web component widget and a web editor for making sound in real time using WebAssembly.
-I recently added even more backends. One is a Rust transpiler that converts entire mimium source code to Rust, so you can use it in production-level software like a VST plugin. I'm also building an audio plugin version of the mimium editor. -->
+<!-- It also runs in the browser — mimium has a web component widget and a web editor for making sound in real time using WebAssembly.
+I recently added even more backends. One is a Rust transpiler that converts entire mimium source code to Rust, so you can use it in production-level software like a VST plugin. The transpiler also works on Web version. -->
 
 ## mimium on Web browser
 
@@ -106,9 +104,7 @@ I recently added even more backends. One is a Rust transpiler that converts enti
 
 ---
 
-<!-- So, what is mimium? mimium is a functional programming language for signal processing, implementing the minimum set of music-oriented features on top of a general-purpose language. It's developed in Rust, and the language itself has a Rust-like syntax, though its actual semantics are more functional.
-It runs on multiple backends. Usually it runs as a native runtime through the VS Code extension or CLI. It also runs in the browser — mimium has a web component widget and a web editor for making sound in real time using WebAssembly.
-I recently added even more backends. One is a Rust transpiler that converts entire mimium source code to Rust, so you can use it in production-level software like a VST plugin. I'm also building an audio plugin version of the mimium editor. -->
+<!-- I'm also building an audio plugin version of the mimium editor.-->
 
 ## mimium on VST/CLAP plugin(WIP)
 
@@ -259,7 +255,7 @@ So, what if we design **general programming language but primarily designed for 
 
 <!-- I know this slide might only make sense to programming language theorists, so I'll skip the details — but the parts unique to mimium are the `feed` expression for feedback, and `delay`, both built in as primitives. Let's look at some concrete code examples to make this clearer. -->
 
-## λ<sub>mmm</sub>: Based on Simply Typed, Call-by-Value Lambda Calculus
+## λ<sub>mmm</sub>: Based on {Simply Typed|単純型付き}, {Call-by-Value Lambda Calculus|値呼びラムダ計算}
 
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:0">
 <div style="display:flex;flex-direction:column;justify-content:space-between">
@@ -280,7 +276,7 @@ $$
 v ::=
       &\quad unit & \\
       |&\quad R & R \in \mathbb{R} \\
-      |&\quad \lambda x.e \\
+      |&\quad closure(e,E) \\
 \end{align}
 $$
 <div class="caption">Values</div>
@@ -301,6 +297,7 @@ e ::=
       |&\quad \lambda x.e &[abs]\\
       |&\quad let\; x\; =\; e\; in\; e &[let]\\
       |&\quad e\; e &[app]\\
+      |&\quad if (e_c)\ e_t\ else\ e_e &[if]\\ 
       |&\quad delay(n,e_{time},e_{bound}) &[delay]\\
       |&\quad feed\; x.e &[feed]
 \end{align}
@@ -424,7 +421,7 @@ fn supersaw(){
 
 <!-- This macro system is based on something called Multi-stage Computation from lambda calculus theory. Think of it like quote and splice in Lisp — you can embed expressions inside backtick-quoted code using the dollar sign. What makes it distinctive is that type checking and inference are completed before the macro is expanded. This prevents a common macro problem where the expanded expression causes a cryptic syntax error that's hard to debug. That's actually a well-known pain point in Faust, so I consider this one of mimium's strengths. And since macros essentially let you run complex computations at compile time — if you run a text parser as a macro, for instance, you can embed an entirely different DSL inside mimium. -->
 
-## Multi-stage Computation (Typed Macro)
+## {Multi-stage Computation|多段階計算} (Typed Macro)
 
 - Quote(`` ` ``) and Splice(`$`) in lisp, with type safety
     - Type checking & inference is done before the macro is expanded
@@ -436,7 +433,7 @@ fn supersaw(){
 
 <!-- Here's an actual example: I implemented a DSL called uzulang on top of mimium — it's the same notation used in TidalCycles and Strudel for expressing rhythmic patterns. Inside the `mini` function, you can see the mini-notation — a compact syntax for describing rhythmic patterns. Importantly, the parser for this notation is written in mimium itself, not in Rust. -->
 
-## mini-notation DSL on mimium
+## uzulang(mini-notation) DSL on mimium
 
 ```rust
 use core::*
@@ -474,7 +471,13 @@ script inside `mini` function is embedded DSL on mimium
 
 ## Live coding in mimium
 
-<!-- mimium's live coding is actually very simple. While a file is running in the VS Code extension or CLI, you just edit the file and save — and the sound updates naturally. Let me do a quick demo. This code has a looping melody with a feedback delay on it. Let's try changing the tempo of the phrase. You can hear the new melody come in while the delay tail keeps going without cutting out, right? You can also try changing the feedback amount... and now let's set the delay input to zero and the feedback rate to one. This is a very strange state — nothing is going in, but sound keeps coming out. That's mimium's live coding. It was actually something of a by-product of the design, but it ended up being quite unique compared to other languages. Rather than modifying the existing runtime, mimium compiles a completely new virtual machine from scratch and swaps the whole thing on every save. Since we're not modifying the machine, I call this "Static Live Coding" — which sounds contradictory, I know. I'll explain how it works at the end of the implementation section. -->
+<!-- mimium's live coding is actually very simple. While a file is running in the VS Code extension or CLI, you just edit the file and save, that's it. — and the sound updates naturally. 
+
+I already did a realtime demo and actually doing it but Let me do a another quick demo. 
+
+The problem about this live coding feature is that because it is super natural, it is hard to tell what is happening and what is great. 
+
+This code has a looping melody with a feedback delay on it. Let's try changing the tempo of the phrase. You can hear the new melody come in while the delay tail keeps going without cutting out, right? You can also try changing the feedback amount... and now let's set the delay input to zero and the feedback rate to one. This is a very strange state — nothing is going in, but sound keeps coming out. That's mimium's live coding. It was actually something of a by-product of the design, but it ended up being quite unique compared to other languages. Rather than modifying the existing runtime, mimium compiles a completely new virtual machine from scratch and swaps the whole thing on every save. Since we're not modifying the machine, I call this "Static Live Coding" — which sounds contradictory, I know. I'll explain how it works at the end of the implementation section. -->
 
 - In mimium native CLI, when user update the code and save, the sound are automatically updated to newer code
 - The tail of feedback delay or reverbration are kept naturally on update
@@ -483,27 +486,31 @@ script inside `mini` function is embedded DSL on mimium
 
 
 ---
+<small>
 
 ```rust
 use ... 
 let notes = [60,62,64,67,72]
 fn melody(cps){
-    let len = len(notes)
-    let phase = phasor(cps/(len-1),0)
-    let i = phase*len |> floor
-    let freq = notes[i] |> midi_to_hz
-    let gate = adsr({gate= (phase*len%1) < 0.2})
-    let ff = (sinwave(1,0)+1)*1000+200
-    (saw(freq,0) ||> lowpass(_,ff,4)) * gate
+	let l = notes |> len
+	let phase = phasor(cps/(l-1),0)
+	let i = phase * l |> floor
+	let freq = notes[i] |> midi_to_hz
+	let gate = {gate = (phase*l%1) < 0.2} |> adsr
+	let ff = (sinwave(1,0)+1)*1000+200
+	saw(freq,0) 
+	||> lowpass(_,ff,4) 
+	||> _ * gate
 }
 let cps = 2
 fn dsp(){	
-    melody(cps)
-    |> tostereo
-    ||> pingpong_delay(_,0.5,0.3,1.0,0.5) 
-    |> Probe!("out")
+	melody(cps)
+	|> tostereo
+	||> pingpong_delay(_,0.5,0.3,1.0,0.5) 
 }
 ```
+</small>
+
 <div class="caption">
 examples/livecoding-demo.mmm
 </div>
@@ -529,7 +536,7 @@ examples/livecoding-demo.mmm
 ---
 
 
-## Relatively Moving Pointer Model
+## {Relatively Moving Pointer Model|相対移動ポインタモデル}
 
 <!-- As we saw in the code examples, mimium expresses stateful operations like delay and feedback as plain functions, so the runtime needs to handle these properly. In most languages, state encapsulation like this is done through classes, closures, or state monads. But mimium uses a different model — I call it the Relatively Moving Pointer Model. Let's look at a concrete example. Here's the feedback delay from earlier, applied three times with different delay times and feedback amounts. The `||>` notation is a macro pipe — it's partial application that substitutes the left-hand operand into the underscore on the right. Each of these three `fbdelay` calls needs to be treated as a separate instance. So how does the runtime represent that? -->
 
@@ -609,7 +616,7 @@ fn dsp(input){
 
 - States are aligned to the order of function call tree
 - **Tree data can be structurally compared**
-    - Longest Common Subsequence (LCS) algorithm (similar to React)
+    - {Longest Common Subsequence|最長共通部分列} (LCS) algorithm (similar to React)
 - Take the diff of root `dsp` function call tree between 2 version
 - Generate "Patches" for copying available state data into newer state storage
 
@@ -627,7 +634,7 @@ State  ::= Feed(Type)
 ```
 
 - Reduced version of call tree can be derived
-- Recursive function call can be removed from this tree because it generates closure (kind of instance of function) so the tree traversal must stops
+- Recursive function call can be removed from this tree because it generates closure (kind of instance of function), and state operation for closure is done on the closure instance itself, so the tree traversal must stops
 
 ---
 
@@ -690,7 +697,13 @@ There's also a meaningful difference in mental model: instead of having to keep 
 
 ---
 
-<!-- In this benchmark, I compared four platforms. I chose Rust-compatible platforms to evaluate the Rust transpiler — libpd(library version of puredata)'s Rust bindings, Faust's Rust backend with default compile options, the fundsp library as a native Rust DSP library, and then mimium in three flavors: VM interpreter, WASM, and the Rust transpiler. The task is additive synthesis with sine wave oscillators — 10 oscillators on the left, 100 on the right. The vertical axis is time to process 1024 samples, so lower is better. Note the logarithmic scale, since the VM and WASM are much slower. Honestly, I was surprised by how well-tuned Pure Data is. Though keep in mind it operates at a coarser granularity than Faust or mimium. The Rust transpiler matches fundsp at 10 oscillators, but scales a little worse than 10x going to 100 — the same pattern Faust shows, probably due to the difference between buffer-based and sample-by-sample computation. The remaining gap versus Faust is likely the theoretical overhead of the Relatively Moving Pointer Model. That said, the VM backend isn't useless — it's still fast enough for basic real-time DSP, and you can run 100 oscillators without dropouts. Also, the VM interpreter is used by all backends for macro execution — for complex macro code like the mini-notation parser, you need the VM to run it fast enough. And importantly, the compiler currently does almost no optimizations. Constant folding, inlining — there's still a lot of room to improve on the mimium side. -->
+<!-- In this benchmark, I compared four platforms. I chose Rust-compatible platforms to evaluate the Rust transpiler — libpd(library version of puredata)'s Rust bindings, Faust's Rust backend with default compile options, the fundsp library as a native Rust DSP library, and then mimium in three flavors: VM interpreter, WASM, and the Rust transpiler. The task is additive synthesis with sine wave oscillators — 10 oscillators on the left, 100 on the right. The vertical axis is time to process 1024 samples, so lower is better. Note the logarithmic scale, since the VM and WASM are much slower. 
+
+Honestly, I was surprised by how well-tuned Pure Data is. Though keep in mind it operates at a coarser granularity than Faust or mimium. The Rust transpiler matches fundsp at 10 oscillators, but scales a little worse than 10x going to 100 — the same pattern Faust shows, probably due to the difference between buffer-based and sample-by-sample computation. The remaining gap versus Faust is likely the theoretical overhead of the Relatively Moving Pointer Model. 
+
+And VM and Wasm backend are vely slow, wasm is 10x slower and VM is another 10x slower than Wasm. one of the reason is VM and WASM backend can use only 64 bit precision float while the other platforms are runnning 32 bit float.
+
+However, that said, the VM backend isn't useless — it's still fast enough for basic real-time DSP, and you can run 100 oscillators without dropouts. Also, the VM interpreter is used by all backends for macro execution — for complex macro code like the mini-notation parser, you need the VM to run it fast enough. And importantly, the compiler currently does almost no optimizations. Constant folding, inlining — there's still a lot of room to improve on the mimium side. -->
 
 ![bg fit](assets/benchmark.png)
 
