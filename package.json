@@ -4,10 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "marp --html --theme marp_themes/matsuura_theme.css --engine engine.js --watch --server -p ./",
+    "dev": "marp --html --theme marp_themes/matsuura_theme.css --bespoke.progress --engine engine.js --watch --server -p ./",
     "build": "marp --html --theme marp_themes/matsuura_theme.css --engine engine.js --output slides.html slides.md",
     "watch": "marp --html --theme marp_themes/matsuura_theme.css --engine engine.js --watch --output slides.html slides.md",
-    "pdf": "marp --html --theme marp_themes/matsuura_theme.css --engine engine.js --pdf --output slides.pdf slides.md",
+    "pdf": "marp --html --theme marp_themes/matsuura_theme.css --engine engine.js --pdf --allow-local-files --output slides.pdf slides.md",
     "pptx": "marp --html --theme marp_themes/matsuura_theme.css --engine engine.js --pptx --output slides.pptx slides.md"
   },
   "keywords": [],
